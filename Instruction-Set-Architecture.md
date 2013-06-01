@@ -34,13 +34,13 @@ UND3 0111
 Undefined, unused opcodes, left for future use. :)
 
 ### Multiplication
-
+Multiplication provides a double-word result, but we can only work with words, so we have two versions: one returns the 
 
 ```
 // Multiplication (MSB === 1, LO/HI selected by opcode[0] inverse, signed/unsigned selected by opcode[1] inverse) 
-`define MHS     `OPCODE_WIDTH'h8 // opcode[1:0] === {0,0} signed, high
-`define MLS     `OPCODE_WIDTH'h9 // opcode[1:0] === {0,1} signed, low
-`define MHU     `OPCODE_WIDTH'hA // opcode[1:0] === {1,0} unsigned, high
+MHS 1000 // opcode[1:0] === {0,0} signed, high
+MLS 1001 // opcode[1:0] === {0,1} signed, low
+MHU 1010 // opcode[1:0] === {1,0} unsigned, high
 ```
 
 ### Flow Control
