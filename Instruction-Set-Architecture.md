@@ -31,24 +31,27 @@ UND1 0101
 UND2 0110
 UND3 0111 
 ```
-Undefined, unused opcodes, left for future use. :)
+Undefined, unused opcodes, left for future use. Nominally these would define logical operations, but not necessarily. 
 
 ### Multiplication
-Multiplication provides a double-word result, but we can only work with words, so we have two versions: one returns the 
+Multiplication provides a double-word product, but we can only work with words, so we have two versions: one returns the High word (MH), and the other the Low word (ML) of the product. Furthermore, we have signed (S) and unsigned (U) versions, but we only need Multiply-High-Unsigned (MHU), since Multiply-Low-Signed and Multiply-Low-Unsigned work identically in a word-wide system. The first bit selects the High/Low product word, and the second bit selects Signed/Unsigned operation.
 
+These three versions also provide full arithmetic and logical bit shifts:
+* Logical Shift Left: multiply by the appropriate power of 2 using MLS
+* Logical Shift Right: multiply by 2^(word_width-shift), and pick result from upper word using MHU
+* Arithmetic Shift Right: as above, but use MHS instead.
 ```
-// Multiplication (MSB === 1, LO/HI selected by opcode[0] inverse, signed/unsigned selected by opcode[1] inverse) 
-MHS 1000 // opcode[1:0] === {0,0} signed, high
-MLS 1001 // opcode[1:0] === {0,1} signed, low
-MHU 1010 // opcode[1:0] === {1,0} unsigned, high
+MHS 1000 
+MLS 1001
+MHU 1010
 ```
 
 ### Flow Control
+The remaining 5 opcodes don't mean anything to the ALU (they return nonsense, for now, and so disable writes to memory), but the Controller uses them to alter the Program Counter. 
 ```
-// Flow Control (MSB === 1, remaining 5 opcodes, wren to mem === 0)
-`define JMP     `OPCODE_WIDTH'hB
-`define JZE     `OPCODE_WIDTH'hC
-`define JNZ     `OPCODE_WIDTH'hD
-`define JPO     `OPCODE_WIDTH'hE
-`define JNE     `OPCODE_WIDTH'hF
+JMP  1011
+JZE  1100
+JNZ  1101
+JPO  1110
+JNE  1111
 ```
