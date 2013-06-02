@@ -37,9 +37,9 @@ Undefined, unused opcodes, left for future use. Nominally these would define log
 Multiplication provides a double-word product, but we can only work with words, so we have two versions: one returns the High word (MH), and the other the Low word (ML) of the product. Furthermore, we have signed (S) and unsigned (U) versions, but we only need Multiply-High-Unsigned (MHU), since Multiply-Low-Signed and Multiply-Low-Unsigned work identically in a word-wide system. The first bit selects the High/Low product word, and the second bit selects Signed/Unsigned operation.
 
 These three versions also provide full arithmetic and logical bit shifts:
-*Logical Shift Left: multiply by the appropriate power of 2 using MLS
-*Logical Shift Right: multiply by 2^(word_width-shift), and pick result from upper word using MHU
-*Arithmetic Shift Right: as above, but use MHS instead.
+* Logical Shift Left: multiply by the appropriate power of 2 using MLS
+* Logical Shift Right: multiply by 2^(word_width-shift), and pick result from upper word using MHU
+* Arithmetic Shift Right: as above, but use MHS instead.
 
 ```
 MHS 1000 
@@ -53,10 +53,10 @@ The remaining 5 opcodes don't mean anything to the ALU (they return nonsense, fo
 (NB: The fetch from address B still happens, so if it points to an I/O port, a read will occur and the input data lost. Thus, the B field in a Flow Control operation should contain zero.)
 
 Conditionals:
-*Jump on ZEro
-*Jump on Non-Zero
-*Jump on POsitive
-*Jump on NEgative 
+* Jump on ZEro
+* Jump on Non-Zero
+* Jump on POsitive
+* Jump on NEgative 
 
 ```
 JMP  1011
