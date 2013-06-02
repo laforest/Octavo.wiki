@@ -1,5 +1,4 @@
-The Octavo Soft-Processor Family
-================================
+# The Octavo Soft-Processor Family
 
 We're documenting the system as we go.
 Please see the Pages tab for content.
