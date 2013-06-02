@@ -65,3 +65,4 @@ JNZ  1101
 JPO  1110
 JNE  1111
 ```
+(Adding CALL/RET is a planned option.)
