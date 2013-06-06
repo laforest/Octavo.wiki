@@ -1,7 +1,7 @@
 Because of direct memory addressing, tightly-coupled memory-mapped I/O, round-robin multi-threaded operation, and hardware configurability, programming Octavo at the assembly level requires a different mindset, and carries a different set of trade-offs than your garden-variety MIPS-like processor.
 
 #### A Note on Timing
-Octavo runs an instruction from one of (normally) 8 threads, every clock cycle, in a round-robin fashion, without any interruption or variation. Thus, "clock cycles" refer to the actual clock rate of Octavo, while "thread cycles" refer to the clock cycles spent on a given thread. For example, if 10 thread cycles have passed in a given thread, then 80 clock cycles have passed total, and all other threads have also seen 10 thread cycles pass. I may use "cycle" by itself where context makes it clear which kind.
+Octavo runs an instruction from one of (normally) 8 threads, every clock cycle, in a round-robin fashion, without any interruption or variation. Thus, "clock cycles" refer to the actual clock rate of Octavo, while "thread cycles" refer to the clock cycles spent on a given thread. For example, if 10 thread cycles have passed in a given thread, then at least 73 clock cycles have passed total (9 groups of 8 thread cycles, plus the 10th thread cycle of that first thread), and all other threads have also seen at least 9 thread cycles pass. I may use "cycle" by itself where context makes it clear which kind.
 
 ### Bit-Banging
 Say, to blink a light, or send data to a UART, or do digital-to-analog with just a low-pass filter on a pin, you have a 36-bit word in memory, 0xADEADBEEF. The raw binary form looks like this:
