@@ -21,6 +21,6 @@ MHU P, P, C  // Read memory at same address as port, shift left by 1, write back
 MHU P, P, C  // As above, outputs third lowest bit 
 <repeat another 33 times, or place in a loop>
 ```
-Voila! 36 bits bit-banged through a single line in 36 thread cycles, all in software. Within a single thread, on real hardware running at (*i.e.*) 500 MHz, that's a bit every 16ns, or 62.5 Mb/s. To keep this routine well-fed, you could use a second thread to get the data and update the word at W at the right time (every 36 thread cycles or less). *Spreading this technique across multiple threads to send data faster is left as an exercise for the reader, and may require different hardware customizations.* 
+Voila! 36 bits bit-banged through a single line in 36 thread cycles, all in software. Within a single thread, on real hardware running at (<i>i.e.</i>) 500 MHz, that's a bit every 16ns, or 62.5 Mb/s. To keep this routine well-fed, you could use a second thread to get the data and update the word at W at the right time (every 36 thread cycles or less). *Spreading this technique across multiple threads to send data faster is left as an exercise for the reader, and may require different hardware customizations.* 
 
 Lastly, keeping the *highest* bit of the I/O write port and using `MLS` instead of `MHU`, would output the word in the reverse order, highest bit first.
